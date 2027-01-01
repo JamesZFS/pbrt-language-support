@@ -1,9 +1,9 @@
 {
-  "name": "pbrt-language-support",
-  "displayName": "pbrt Language Support",
+  "name": "pbrt-v4-language-support",
+  "displayName": "PBRT v4 Language Support",
   "description": "Syntax highlighting for pbrt-v4 and pbrt-v3 scene files",
   "version": "0.2.0",
-  "publisher": "TomasBerger",
+  "publisher": "FengshiZheng",
   "engines": {
     "vscode": "^1.71.0"
   },
