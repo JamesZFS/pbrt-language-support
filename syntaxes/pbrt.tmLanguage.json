@@ -1,47 +1,97 @@
 {
 	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
 	"name": "pbrt",
+	"scopeName": "source.pbrt",
 	"patterns": [
-		{
-			"include": "#keywords"
-		},
-		{
-			"include": "#strings"
-		}
+		{ "include": "#comment" },
+		{ "include": "#parameter" },
+		{ "include": "#string" },
+		{ "include": "#directive" },
+		{ "include": "#array" },
+		{ "include": "#literal" }
 	],
 	"repository": {
-		"keywords": {
+		"comment": {
+			"name": "comment.line.number-sign.pbrt",
+			"match": "(#).*$",
+			"captures": {
+				"1": { "name": "punctuation.definition.comment.pbrt" }
+			}
+		},
+		"directive": {
 			"patterns": [
 				{
 					"name": "keyword.control.pbrt",
-					"match": "\\b(.*Begin|.*End)\\b"
+					"match": "(?<![^\\s\\[\\]\\\"])(?:WorldBegin|WorldEnd|AttributeBegin|AttributeEnd|ObjectBegin|ObjectEnd|TransformBegin|TransformEnd)(?=$|[\\s\\[\\]\\\"])"
 				},
 				{
 					"name": "entity.name.class.pbrt",
-					"match": "\\b(Material|Shape|Camera|Film|Sampler|Integrator|LightSource|Include|Texture|AreaLightSource|Aggregate|Filter|MakedNamedMedium|MediumInterface|MakeNamedMaterial|NamedMaterial)\\b"
-				}
-				,
-				{
-					"name": "entity.name.function.pbrt",
-					"match": "\\b(LookAt|CoordSysTransform|Translate|Rotate|Identity|Scale|CoordinateSystem|ConcatTransform|ReverseOrientation)\\b"
+					"match": "(?<![^\\s\\[\\]\\\"])(?:Accelerator|Aggregate|AreaLightSource|Attribute|Camera|ColorSpace|Film|Filter|Import|Include|Integrator|LightSource|MakeNamedMaterial|MakeNamedMedium|Material|MediumInterface|NamedMaterial|ObjectInstance|Option|PixelFilter|Sampler|Shape|Texture)(?=$|[\\s\\[\\]\\\"])"
 				},
 				{
-					"name":"comment.line.number-sign.pbrt",
-					"match": "(#).*$\\n?"
+					"name": "entity.name.function.pbrt",
+					"match": "(?<![^\\s\\[\\]\\\"])(?:ActiveTransform|ConcatTransform|CoordinateSystem|CoordSysTransform|Identity|LookAt|ReverseOrientation|Rotate|Scale|Transform|TransformTimes|Translate)(?=$|[\\s\\[\\]\\\"])"
+				},
+				{
+					"name": "constant.language.transform.pbrt",
+					"match": "(?<![^\\s\\[\\]\\\"])(?:All|EndTime|StartTime)(?=$|[\\s\\[\\]\\\"])"
 				}
 			]
 		},
-		"strings": {
+		"parameter": {
+			"name": "string.quoted.double.pbrt",
+			"match": "(\")[ \\t]*(blackbody|bool|color|float|integer|normal3?|point[23]?|rgb|spectrum|string|texture|vector[23]?)[ \\t]+([^\\s\"\\\\]+)[ \\t]*(\")",
+			"captures": {
+				"1": { "name": "punctuation.definition.string.begin.pbrt" },
+				"2": { "name": "storage.type.pbrt" },
+				"3": { "name": "variable.parameter.pbrt" },
+				"4": { "name": "punctuation.definition.string.end.pbrt" }
+			}
+		},
+		"string": {
 			"name": "string.quoted.double.pbrt",
 			"begin": "\"",
-			"end": "\"",
+			"beginCaptures": {
+				"0": { "name": "punctuation.definition.string.begin.pbrt" }
+			},
+			"end": "\"|$",
+			"endCaptures": {
+				"0": { "name": "punctuation.definition.string.end.pbrt" }
+			},
 			"patterns": [
 				{
 					"name": "constant.character.escape.pbrt",
 					"match": "\\\\."
 				}
 			]
+		},
+		"array": {
+			"name": "meta.array.pbrt",
+			"begin": "\\[",
+			"beginCaptures": {
+				"0": { "name": "punctuation.section.brackets.begin.pbrt" }
+			},
+			"end": "\\]",
+			"endCaptures": {
+				"0": { "name": "punctuation.section.brackets.end.pbrt" }
+			},
+			"patterns": [
+				{ "include": "#comment" },
+				{ "include": "#string" },
+				{ "include": "#literal" }
+			]
+		},
+		"literal": {
+			"patterns": [
+				{
+					"name": "constant.language.boolean.pbrt",
+					"match": "(?<![^\\s\\[\\]\\\"])(?:true|false)(?=$|[\\s\\[\\]\\\"])"
+				},
+				{
+					"name": "constant.numeric.pbrt",
+					"match": "(?<![^\\s\\[\\]\\\"])[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?(?=$|[\\s\\[\\]\\\"])"
+				}
+			]
 		}
-	},
-	"scopeName": "source.pbrt"
+	}
 }

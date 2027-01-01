@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning (1.0.0)](https://semver.org/spe
 
 ## [Unreleased]
 
+## [0.2.0]
+
+- Highlight pbrt-v4 directives, typed parameters, booleans, and numeric values.
+- Support multiline arrays and match PBRT brackets, strings, and block markers.
+- Retain highlighting for legacy pbrt-v3 scene syntax.
+
 ## [0.1.0]
 
 ### Added
